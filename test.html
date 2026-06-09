@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodieHub</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+nav{
+background:#ff5722;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.cart-badge{
+background:white;
+color:#ff5722;
+padding:2px 8px;
+border-radius:50%;
+font-size:14px;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+background:linear-gradient(to right,#ff5722,#ff9800);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.hero button{
+padding:12px 25px;
+border:none;
+background:white;
+color:#ff5722;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+margin:auto;
+padding:30px 0;
+}
+
+.section-title{
+margin-bottom:20px;
+}
+
+/* SEARCH */
+
+.filters{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+.filters input,
+.filters select{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+/* FOODS */
+
+.foods{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+cursor:pointer;
+}
+
+.card-content{
+padding:15px;
+}
+
+.card button{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#ff5722;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* CART */
+
+.cart-item{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.qty-btn{
+padding:5px 12px;
+margin:5px;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+margin-top:15px;
+}
+
+/* SPECIAL */
+
+.special-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.special-card{
+background:white;
+padding:20px;
+text-align:center;
+border-radius:10px;
+font-size:20px;
+font-weight:bold;
+}
+
+.special-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+}
+
+.modal-content{
+background:white;
+width:90%;
+max-width:500px;
+margin:50px auto;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+.modal-content img{
+width:100%;
+border-radius:10px;
+}
+
+.close{
+float:right;
+font-size:30px;
+cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:10px;
+}
+
+nav ul{
+flex-direction:column;
+text-align:center;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+}
+
+#foods,
+#cart,
+#special{
+display:none;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+
+<div class="logo">🍔 FoodieHub</div>
+
+<ul>
+<li><a href="#" onclick="showSection('home')">Home</a></li>
+
+<li><a href="#" onclick="showSection('foods')">
+Foods
+</a></li>
+
+<li>
+<a href="#" onclick="showSection('cart')">
+Cart
+<span id="cartCount" class="cart-badge">0</span>
+</a>
+</li>
+
+<li><a href="#" onclick="showSection('special')">
+Special
+</a></li>
+
+</ul>
+</nav>
+
+<section id="home" class="hero">
+
+<h1>Welcome To FoodieHub</h1>
+
+<p>Fresh & Delicious Food Delivered Fast</p>
+
+<button onclick="showSection('foods')">
+Order Now
+</button>
+
+</section>
+
+<div class="container">
+
+<section id="foods">
+
+<h2 class="section-title">Order Foods</h2>
+
+<div class="filters">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Food..."
+>
+
+<select id="categoryFilter">
+
+<option value="All">All Categories</option>
+<option value="Fast Food">Fast Food</option>
+<option value="Chinese">Chinese</option>
+<option value="Snacks">Snacks</option>
+
+</select>
+
+</div>
+
+<div id="foodContainer" class="foods"></div>
+
+</section>
+
+<br><br>
+
+<section id="cart">
+
+<h2 class="section-title">Your Cart</h2>
+
+<div id="cartContainer"></div>
+
+<div class="total">
+Total : ₹<span id="total">0</span>
+</div>
+
+<br>
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+<div id="message"></div>
+
+</section>
+
+<br><br>
+
+<section id="special">
+
+<h2 class="section-title">Special Offers</h2>
+
+<div class="special-container">
+
+<div class="special-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500">
+
+<h3>Buy 1 Get 1 Pizza</h3>
+
+<button onclick="addToCart(2)">
+Add Offer To Cart
+</button>
+
+</div>
+
+<div class="special-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500">
+
+<h3>20% Off Burger</h3>
+
+<button onclick="addToCart(1)">
+Add Offer To Cart
+</button>
+
+</div>
+
+<div class="special-card">
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500">
+
+<h3>Free Drink Above ₹50</h3>
+
+<button onclick="addToCart(8)">
+Add Offer To Cart
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<div id="foodModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">
+&times;
+</span>
+
+<div id="modalBody"></div>
+
+</div>
+
+</div>
+
+<script>
+
+    // FOOD DATA
+
+const foods = [
+
+{
+id:1,
+name:"Burger",
+category:"Fast Food",
+image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",
+description:"Cheese Burger",
+price:99,
+rating:"4.5 ⭐"
+},
+
+{
+id:2,
+name:"Pizza",
+category:"Fast Food",
+image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",
+description:"Veg Pizza",
+price:120,
+rating:"4.8 ⭐"
+},
+
+{
+id:3,
+name:"Noodles",
+category:"Chinese",
+image:"https://images.pexels.com/photos/2347311/pexels-photo-2347311.jpeg",
+description:"Hakka Noodles",
+price:80,
+rating:"4.4 ⭐"
+},
+
+{
+id:4,
+name:"Sandwich",
+category:"Snacks",
+image:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500",
+description:"Grilled Sandwich",
+price:100,
+rating:"4.3 ⭐"
+},
+
+{
+id:5,
+name:"French Fries",
+category:"Snacks",
+image:"https://images.unsplash.com/photo-1576107232684-1279f390859f?w=500",
+description:"Crispy French Fries",
+price:99,
+rating:"4.6 ⭐"
+},
+
+
+{ 
+id:6,
+name:"Pasta",
+category:"Fast Food",
+image:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500",
+description:"Creamy White Sauce Pasta",
+price:60,
+rating:"4.6 ⭐"
+},
+
+{
+id:7,
+name:"Chocolate Shake",
+category:"Snacks",
+image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500",
+description:"Creamy Chocolate Shake",
+price:88,
+rating:"4.6 ⭐"
+},
+
+{
+id:8,
+name:"Garlic Bread",
+category:"Snacks",
+image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500",
+description:"Cheesy Garlic Bread",
+price:140,
+rating:"4.5 ⭐"
+},
+
+];
+
+// CART LOCAL STORAGE
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+const foodContainer =
+document.getElementById("foodContainer");
+
+// DISPLAY FOODS
+
+function displayFoods(foodList = foods){
+
+foodContainer.innerHTML="";
+
+foodList.forEach(food=>{
+
+const card=document.createElement("div");
+
+card.classList.add("card");
+
+card.innerHTML=`
+
+<img
+src="${food.image}"
+onclick="openModal(${food.id})"
+>
+
+<div class="card-content">
+
+<h3>${food.name}</h3>
+
+<p>${food.description}</p>
+
+<p>₹${food.price}</p>
+
+<p>${food.rating}</p>
+
+<button onclick="openModal(${food.id})">
+View Details
+</button>
+
+<button onclick="addToCart(${food.id})">
+Add To Cart
+</button>
+
+</div>
+
+`;
+
+foodContainer.appendChild(card);
+
+});
+
+}
+
+// SEARCH
+
+document
+.getElementById("searchInput")
+.addEventListener("keyup",filterFoods);
+
+// CATEGORY FILTER
+
+document
+.getElementById("categoryFilter")
+.addEventListener("change",filterFoods);
+
+function filterFoods(){
+
+const search =
+document
+.getElementById("searchInput")
+.value
+.toLowerCase();
+
+const category =
+document
+.getElementById("categoryFilter")
+.value;
+
+const filtered =
+foods.filter(food=>{
+
+const matchSearch =
+food.name.toLowerCase().includes(search);
+
+const matchCategory =
+category==="All" ||
+food.category===category;
+
+return matchSearch && matchCategory;
+
+});
+
+displayFoods(filtered);
+
+}
+
+// MODAL
+
+function openModal(id){
+
+const food =
+foods.find(item=>item.id===id);
+
+document.getElementById("foodModal")
+.style.display="block";
+
+document.getElementById("modalBody")
+.innerHTML=`
+
+<img src="${food.image}">
+
+<h2>${food.name}</h2>
+
+<p>${food.description}</p>
+
+<p>Price : ₹${food.price}</p>
+
+<p>${food.rating}</p>
+
+`;
+
+}
+
+function closeModal(){
+
+document.getElementById("foodModal")
+.style.display="none";
+
+}
+
+// CART FUNCTIONS
+
+function saveCart(){
+localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(id){
+
+const food = foods.find(item => item.id === id);
+
+const existing = cart.find(item => item.id === id);
+
+if(existing){
+existing.quantity++;
+}
+else{
+cart.push({
+...food,
+quantity:1
+});
+}
+
+saveCart();
+updateCart();
+}
+
+function updateCart(){
+
+const cartContainer =
+document.getElementById("cartContainer");
+
+cartContainer.innerHTML="";
+
+let total=0;
+let count=0;
+
+cart.forEach(item=>{
+
+total += item.price * item.quantity;
+count += item.quantity;
+
+cartContainer.innerHTML += `
+<div class="cart-item">
+
+<h4>${item.name}</h4>
+
+<p>₹${item.price}</p>
+
+<p>Quantity : ${item.quantity}</p>
+
+<button class="qty-btn"
+onclick="increaseQty(${item.id})">+</button>
+
+<button class="qty-btn"
+onclick="decreaseQty(${item.id})">-</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("total").innerText = total;
+
+document.getElementById("cartCount").innerText = count;
+}
+
+function increaseQty(id){
+
+const item =
+cart.find(food => food.id === id);
+
+item.quantity++;
+
+saveCart();
+updateCart();
+}
+
+function decreaseQty(id){
+
+const item =
+cart.find(food => food.id === id);
+
+if(item.quantity > 1){
+item.quantity--;
+}
+else{
+cart = cart.filter(food => food.id !== id);
+}
+
+saveCart();
+updateCart();
+}
+
+// PROMISE
+
+function processOrder(){
+
+return new Promise((resolve,reject)=>{
+
+if(cart.length===0){
+
+reject("Cart is Empty!");
+return;
+
+}
+
+setTimeout(()=>{
+
+const orderId =
+"ORD" + Math.floor(Math.random()*100000);
+
+resolve(orderId);
+
+},3000);
+
+});
+
+}
+
+// ASYNC / AWAIT
+
+async function placeOrder(){
+
+const message =
+document.getElementById("message");
+
+message.innerHTML =
+"⏳ Processing Order...";
+
+try{
+
+const orderId =
+await processOrder();
+
+message.innerHTML = `
+<h3>🎉 Order Confirmed</h3>
+<p>Order ID: <b>${orderId}</b></p>
+`;
+
+cart = [];
+
+saveCart();
+updateCart();
+
+}
+catch(error){
+
+message.innerHTML = `
+<p style="color:red">${error}</p>
+`;
+
+}
+
+}
+
+displayFoods();
+updateCart();
+
+function showSection(sectionId){
+
+document.getElementById("home").style.display="none";
+document.getElementById("foods").style.display="none";
+document.getElementById("cart").style.display="none";
+document.getElementById("special").style.display="none";
+
+document.getElementById(sectionId).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

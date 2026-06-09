@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Portal</title>
+</head>
+<body>
+    <h1>StudentResultPortal </h1>
+
+<script>
+
+
+    // Function 1: Check Student Record
+    function checkStudentRecord() {
+        return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("(After 2 seconds)");
+            console.log("Checking Student Record...");
+            resolve();
+        }, 2000);
+
+      });
+    }
+
+
+    //Function 2: Calculate Marks
+    function calculateMarks() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                console.log("(After 2 seconds)");
+                console.log("Calculating Marks...");
+                resolve();
+            }, 2000);
+        });
+    }
+
+
+    //Function 3: Generate Result
+    function generateResult() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                console.log("(After 2 seconds)");
+                console.log("Generating Result...");
+                resolve();
+            }, 2000);
+        });
+    }
+
+
+    //Function 4: Show Result
+    function showResult(){
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                console.log("(After 2 seconds)");
+                console.log("Result Generated Successfully!");
+                console.log("");
+                console.log("Student Name: Rohan");
+                console.log("Total Marks: 450");
+                console.log("Percentage: 90%");
+                console.log("Grade: A");
+                resolve();
+                
+            }, 2000);
+        });
+    }
+
+
+    // Async/Await Function
+    async function StudentResultportal() {
+        console.log("Student Result Generation Started");
+        console.log("");
+
+    await checkStudentRecord();
+    console.log("");
+
+    await calculateMarks();
+    console.log("");
+
+    await generateResult();
+    console.log("");
+
+    await showResult();
+
+    }
+
+
+    //Start program
+    StudentResultportal();
+
+    </script>
+    
+</body>
+</html>
+
+
+
+
+
